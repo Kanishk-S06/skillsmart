@@ -5,7 +5,7 @@ export async function GET(
   _: Request,
   { params }: { params: Promise<{ resumeId: string }> }
 ) {
-  const { resumeId } = await params // ✅ REQUIRED
+  const { resumeId } = await params
 
   const resume = await db.resume.findUnique({
     where: { id: resumeId },
@@ -19,7 +19,12 @@ export async function GET(
     )
   }
 
+  const analysis = resume.analysis
+
   return NextResponse.json({
-    status: resume.analysis.status,
+    status: analysis.status,
+    atsScore: analysis.atsScore,
+    skills: analysis.skillsJson,
+    gaps: analysis.gapsJson,
   })
 }

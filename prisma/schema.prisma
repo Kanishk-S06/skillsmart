@@ -34,21 +34,25 @@ model Resume {
 }
 
 model Analysis {
-  id        String   @id @default(cuid())
-  resumeId  String   @unique
-  userId    String
+  id         String   @id @default(cuid())
+  resumeId   String   @unique
+  userId     String
 
-  status    String   @default("pending")
+  status     String   @default("queued")
+  rawText    String?
+  skillsJson Json?
 
-  skillsJson     Json?
-  gapsJson       Json?
-  roadmapJson    Json?
-  atsScore       Int?
-  createdAt      DateTime @default(now())
+  atsScore   Int?
+  gapsJson   Json?
 
-  user      User    @relation(fields: [userId], references: [id])
-  resume    Resume  @relation(fields: [resumeId], references: [id])
+  createdAt  DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id])
+  resume  Resume  @relation(fields: [resumeId], references: [id])
 }
+
+
+
 
 model Account {
   id                 String  @id @default(cuid())
